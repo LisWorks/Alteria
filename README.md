@@ -1,6 +1,6 @@
 ![Alteria — Another life. Another story.](readme-en-1200x400.png)
 
-**Русский** | English (coming soon)
+**Русский** | [English](README.en.md)
 
 # Alteria
 
