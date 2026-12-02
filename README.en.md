@@ -17,7 +17,7 @@ Miss Status AI? The chaotic discussions in your feed, unexpected plot twists, hi
 
 Alteria is an independent, non-commercial project that aims to build on the familiar Status AI experience: improve long-term memory, give players more control over the writing and roleplay, let them choose their own AI models, and make the cost of playing transparent.
 
-Alteria is designed to bring three modes of play into one shared story: a Twitter-style social network, private messages, and freeform narrative roleplay. The social feed, story events, and editable long-term memory are already working; the other modes are still being developed.
+Alteria is designed to bring three modes of play into one shared story: a Twitter-style social network, private messages, and freeform narrative roleplay. The social feed, story events, editable long-term memory, cost-efficient private messages with a separate model, and character-specific private knowledge are already working. Full narrative roleplay is still in development.
 
 ## Key features
 
@@ -64,6 +64,50 @@ Memory management helps keep the story consistent and can reduce the cost of sen
 
 *Left: saved memories and available actions. Right: editing another memory entry. Click an image to view it at full size.*
 
+### 📱 Private messages without unnecessary costs
+
+Why pay for a powerful model and the context of an entire fictional world just to exchange a few lines of flirtation?
+
+Alteria lets you connect a separate AI model for private messages, even from a different API provider, with its own API key and endpoint. Use a more capable model for complex social simulation and a cheaper or free model for everyday conversations with characters.
+
+- A deliberately lightweight DM context: independent input token budget, number of recent messages, output token limit, and editable prompts for messages and summaries.
+- If the context exceeds your budget, the application omits lower-priority memories, additional public information, and older messages from the request. The complete chat history remains stored in the database.
+- Characters draw on their personalities, motivations, relationships, accessible memories, and recent in-game events. You can message even NPCs that are disabled in the automatic social feed.
+- Conversations can change relationship scores, relationship labels, and NPC inner thoughts without advancing the in-game calendar.
+
+**Actual gameplay test:** the free GLM-5.3 Flash model handled roleplay conversations, character personalities, and game context successfully. All successful test conversations and summary generation cost **0 credits**. Gemini 3.8 Flash was also tested.
+
+Free model availability and terms depend on the provider; quality and savings may differ in other playthroughs. Input token counts are estimated.
+
+### 🔐 Private memory: not every character knows everything
+
+What's the point of intrigue if one confession in a DM makes your secret common knowledge across the entire world?
+
+Alteria connects private conversations and the public feed through a shared story while separating what individual characters know. A private conversation can influence the other character's later public behavior without automatically becoming public knowledge.
+
+- Original private messages are not sent to social feed generation.
+- You decide what deserves to become a long-term memory: write one yourself or ask the AI to summarize selected messages. Edit the summary before saving it.
+- Private memories are available only to characters who are meant to know them. Random accounts, news outlets, and gossip accounts do not receive individual NPC knowledge blocks.
+- Saved private memories can inform both future private conversations and public interactions by characters who know the information.
+
+**An example from an actual Honkai: Star Rail playthrough:**
+
+![Stelle tells Herta about her strange dreams in a private conversation](screenshots/dm-herta.jpg)
+
+*1. Stelle confesses to Herta that she has been having erotic nightmares about Nanook. Naturally, Herta is more interested in studying the anomaly than in the romance.*
+
+![A saved private memory about Stelle's dreams](screenshots/private-memory-herta.jpg)
+
+*2. A private memory is created from the conversation, known only to Stelle and Herta.*
+
+![Stelle mentions a strange dream in the public feed the following day](screenshots/private-memory-public-post.jpg)
+
+![Herta replies publicly without revealing the private details](screenshots/private-memory-public-reply.jpg)
+
+*3. The next day's news does not reveal the secret. When Stelle mentions a strange dream in the public feed herself, only Herta responds with knowledge of the private conversation: she requests telemetry data without revealing the erotic details or naming Nanook.*
+
+This is a tested gameplay scenario, not a guarantee of flawless memory or secrecy. Access to private information is restricted when constructing the AI context, but keeping secrets in generated dialogue depends on the selected model. A small context budget may temporarily omit some memories. Private summaries are generated at the player's request, not automatically in the background.
+
 ### ✍️ Full control over roleplay presets
 
 Alteria lets you edit more than just character cards. You can customize the creative prompts that guide AI behavior in different gameplay situations.
@@ -89,7 +133,7 @@ Alteria is being developed as a free application with no mandatory subscription,
 - Control over context size and long-term memory.
 - No background AI generation while you are not playing.
 
-You pay for AI usage according to your chosen provider's rates. If a model isn't worth its price, you can switch without abandoning your story. You decide how much to spend and what level of roleplay quality you want. The spending interface and separate cost tracking for different gameplay modes are still being developed.
+You pay for AI usage according to your chosen provider's rates. If a model isn't worth its price, you can switch without abandoning your story. You decide how much to spend and what level of roleplay quality you want. The spending interface is still being developed.
 
 ### 🎲 What if? — story event generator
 
@@ -114,19 +158,6 @@ Alteria runs in a web browser. Local use has been tested on Windows. You can als
 
 ## In development
 
-### 📱 Cost-efficient private messages (DMs)
-
-Why use an expensive model and the context of an entire fictional world for a short conversation with one character?
-
-Basic private chat already exists. The expanded messaging mode is being developed with:
-
-- A separate AI connection: model, provider, and API key.
-- A smaller, independently configurable conversation context.
-- Full message history, manually created private memories, and on-demand summaries.
-- Separate cost tracking for messages and summaries.
-
-The goal is to let you use a more capable model for complex social and story interactions, and a cheaper or free model (where a suitable plan is available) for everyday messages.
-
 ### 📖 Freeform narrative roleplay
 
 Full narrative scenes with one or more characters are planned, with editable dialogue, alternative responses, and preservation of the original text. Scene outcomes confirmed by the player will become part of the shared world history.
@@ -139,8 +170,8 @@ The content that can actually be generated depends on the selected model, its re
 
 ### Other plans
 
-- Expanded relationship mechanics: dynamic relationship statuses, inner thoughts, and character reactions to player actions.
-- Improved private memory and separation of character knowledge across gameplay modes.
+- Expanded relationship mechanics and character reactions to player actions beyond private messages.
+- Further development of private memory, including integration with narrative scenes.
 - Online lookup of fandom canon and lore.
 - Further optimization of costs and context for long playthroughs.
 - UI improvements and English localization.
